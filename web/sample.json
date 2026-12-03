@@ -1,0 +1,917 @@
+{
+ "year": 2026,
+ "generatedAt": 1796264432475,
+ "redacted": false,
+ "agents": [
+  {
+   "id": "claude",
+   "name": "Claude Code",
+   "color": "#D97757",
+   "sessions": 72,
+   "subagents": 16,
+   "prompts": 506,
+   "activeMs": 55223989,
+   "tokens": {
+    "input": 1386558,
+    "output": 7141560,
+    "cacheWrite": 41299430,
+    "reasoning": 1820822,
+    "cacheRead": 1268625359,
+    "total": 1318452907
+   },
+   "firstSeen": 1772463600000,
+   "topModels": [
+    {
+     "name": "claude-opus-5-5",
+     "count": 9000
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "codex",
+   "name": "Codex",
+   "color": "#10A37F",
+   "sessions": 72,
+   "subagents": 4,
+   "prompts": 854,
+   "activeMs": 93131982,
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "total": 829306118
+   },
+   "firstSeen": 1768402800000,
+   "topModels": [
+    {
+     "name": "gpt-6.1-sol",
+     "count": 60
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "agy",
+   "name": "Antigravity",
+   "color": "#4C8DF6",
+   "sessions": 3,
+   "subagents": 1,
+   "prompts": 15,
+   "activeMs": 9683998,
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "total": 0
+   },
+   "firstSeen": 1789916400000,
+   "topModels": [
+    {
+     "name": "gemini-4-neon",
+     "count": 200
+    }
+   ],
+   "notes": [
+    "Antigravity no guarda tokens."
+   ]
+  }
+ ],
+ "totals": {
+  "sessions": 147,
+  "subagents": 21,
+  "prompts": 1375,
+  "slashCommands": 94,
+  "tokens": {
+   "input": 1386558,
+   "output": 7141560,
+   "cacheWrite": 41299430,
+   "reasoning": 1820822,
+   "cacheRead": 1268625359,
+   "total": 2147759025
+  },
+  "activeMs": 158039969,
+  "costUSD": 498.76,
+  "linesAdded": 49822,
+  "linesRemoved": 7140,
+  "prs": 31,
+  "toolCalls": 11300,
+  "activeDays": 180,
+  "longestStreak": 13,
+  "longestStreakEnd": "2026-10-21",
+  "agySteps": 900
+ },
+ "firstPrompt": {
+  "t": 1768395600000,
+  "agent": "codex",
+  "text": "hola, ayúdame a migrar este proyecto de webpack a vite sin romper nada"
+ },
+ "lastPrompt": {
+  "t": 1796050800000,
+  "agent": "claude",
+  "text": "listo, haz commit"
+ },
+ "models": [
+  {
+   "name": "claude-opus-5-5",
+   "agent": "claude",
+   "sessions": 63,
+   "tokens": 1204188231,
+   "calls": 910
+  },
+  {
+   "name": "gpt-6.1-sol",
+   "agent": "codex",
+   "sessions": 32,
+   "tokens": 471255903,
+   "calls": 32
+  },
+  {
+   "name": "gpt-5.6-terra",
+   "agent": "codex",
+   "sessions": 23,
+   "tokens": 258319044,
+   "calls": 23
+  },
+  {
+   "name": "claude-sonnet-5-5",
+   "agent": "claude",
+   "sessions": 16,
+   "tokens": 114265060,
+   "calls": 80
+  },
+  {
+   "name": "gemini-4-neon",
+   "agent": "agy",
+   "sessions": 9,
+   "tokens": 0,
+   "calls": 22
+  }
+ ],
+ "projects": [
+  {
+   "name": "nebula-studio",
+   "sessions": 63,
+   "activeMs": 64644060,
+   "tokens": 908332842,
+   "agents": {
+    "claude": 70,
+    "codex": 48,
+    "agy": 2
+   },
+   "prompts": 718
+  },
+  {
+   "name": "ruta-bus-app",
+   "sessions": 32,
+   "activeMs": 35454268,
+   "tokens": 524398342,
+   "agents": {
+    "claude": 30,
+    "codex": 31
+   },
+   "prompts": 335
+  },
+  {
+   "name": "pixel-forest",
+   "sessions": 21,
+   "activeMs": 18469731,
+   "tokens": 202669257,
+   "agents": {
+    "claude": 22,
+    "agy": 18
+   },
+   "prompts": 201
+  },
+  {
+   "name": "facturacion-api",
+   "sessions": 16,
+   "activeMs": 8311379,
+   "tokens": 64880917,
+   "agents": {
+    "codex": 30
+   },
+   "prompts": 144
+  },
+  {
+   "name": "dotfiles",
+   "sessions": 9,
+   "activeMs": 6664336,
+   "tokens": 58392826,
+   "agents": {
+    "claude": 18
+   },
+   "prompts": 91
+  }
+ ],
+ "tools": [
+  {
+   "name": "Terminal",
+   "count": 6471,
+   "agents": {
+    "claude": 2528,
+    "codex": 3943
+   }
+  },
+  {
+   "name": "Editar archivos",
+   "count": 2206,
+   "agents": {
+    "claude": 1264,
+    "codex": 942
+   }
+  },
+  {
+   "name": "Leer y buscar",
+   "count": 1412,
+   "agents": {
+    "claude": 1412
+   }
+  },
+  {
+   "name": "MCP",
+   "count": 540,
+   "agents": {
+    "claude": 146,
+    "codex": 394
+   }
+  },
+  {
+   "name": "Web",
+   "count": 333,
+   "agents": {
+    "claude": 109,
+    "codex": 224
+   }
+  },
+  {
+   "name": "Subagentes",
+   "count": 151,
+   "agents": {
+    "claude": 151
+   }
+  }
+ ],
+ "commands": [
+  {
+   "name": "git",
+   "count": 1244
+  },
+  {
+   "name": "npm",
+   "count": 1029
+  },
+  {
+   "name": "rg",
+   "count": 730
+  },
+  {
+   "name": "sed",
+   "count": 632
+  },
+  {
+   "name": "python3",
+   "count": 243
+  },
+  {
+   "name": "docker",
+   "count": 146
+  }
+ ],
+ "slashCommands": [
+  {
+   "name": "/model",
+   "count": 40
+  }
+ ],
+ "longestSession": {
+  "agent": "claude",
+  "title": "Rediseñar el editor de escenas y arreglar el deshacer",
+  "activeMs": 12240000,
+  "wallMs": 32400000,
+  "start": 1792249200000,
+  "prompts": 47,
+  "messages": 312,
+  "tokens": 58391427,
+  "project": "nebula-studio"
+ },
+ "busiestDay": {
+  "date": "2026-04-27",
+  "prompts": 25
+ },
+ "calendar": {
+  "2026-03-03": 7,
+  "2026-03-07": 21,
+  "2026-03-09": 2,
+  "2026-03-12": 4,
+  "2026-03-13": 3,
+  "2026-03-14": 23,
+  "2026-03-17": 17,
+  "2026-03-18": 20,
+  "2026-03-20": 4,
+  "2026-03-21": 14,
+  "2026-03-22": 4,
+  "2026-03-23": 10,
+  "2026-03-24": 12,
+  "2026-03-25": 11,
+  "2026-03-26": 6,
+  "2026-03-27": 1,
+  "2026-03-29": 1,
+  "2026-03-30": 4,
+  "2026-03-31": 3,
+  "2026-04-02": 1,
+  "2026-04-05": 12,
+  "2026-04-06": 1,
+  "2026-04-07": 17,
+  "2026-04-12": 1,
+  "2026-04-15": 12,
+  "2026-04-19": 9,
+  "2026-04-20": 14,
+  "2026-04-21": 4,
+  "2026-04-23": 3,
+  "2026-04-27": 25,
+  "2026-04-30": 6,
+  "2026-05-02": 4,
+  "2026-05-03": 1,
+  "2026-05-07": 5,
+  "2026-05-08": 7,
+  "2026-05-11": 21,
+  "2026-05-12": 5,
+  "2026-05-14": 1,
+  "2026-05-18": 24,
+  "2026-05-19": 9,
+  "2026-05-21": 10,
+  "2026-05-22": 3,
+  "2026-05-24": 2,
+  "2026-05-25": 1,
+  "2026-05-28": 3,
+  "2026-05-29": 4,
+  "2026-05-30": 15,
+  "2026-05-31": 1,
+  "2026-06-01": 7,
+  "2026-06-02": 6,
+  "2026-06-03": 13,
+  "2026-06-04": 2,
+  "2026-06-06": 6,
+  "2026-06-07": 6,
+  "2026-06-09": 11,
+  "2026-06-11": 1,
+  "2026-06-13": 1,
+  "2026-06-14": 22,
+  "2026-06-15": 5,
+  "2026-06-19": 3,
+  "2026-06-21": 5,
+  "2026-06-22": 3,
+  "2026-06-23": 6,
+  "2026-06-24": 10,
+  "2026-06-26": 21,
+  "2026-06-27": 5,
+  "2026-06-28": 8,
+  "2026-06-29": 1,
+  "2026-06-30": 14,
+  "2026-07-01": 4,
+  "2026-07-02": 7,
+  "2026-07-03": 4,
+  "2026-07-04": 3,
+  "2026-07-05": 6,
+  "2026-07-06": 8,
+  "2026-07-07": 1,
+  "2026-07-08": 1,
+  "2026-07-11": 1,
+  "2026-07-12": 4,
+  "2026-07-15": 6,
+  "2026-07-16": 3,
+  "2026-07-17": 3,
+  "2026-07-18": 16,
+  "2026-07-19": 13,
+  "2026-07-20": 6,
+  "2026-07-23": 8,
+  "2026-07-24": 4,
+  "2026-07-25": 12,
+  "2026-07-26": 10,
+  "2026-07-28": 2,
+  "2026-07-29": 6,
+  "2026-07-31": 3,
+  "2026-08-01": 2,
+  "2026-08-02": 6,
+  "2026-08-03": 7,
+  "2026-08-04": 1,
+  "2026-08-05": 1,
+  "2026-08-06": 5,
+  "2026-08-07": 4,
+  "2026-08-08": 12,
+  "2026-08-10": 1,
+  "2026-08-11": 15,
+  "2026-08-12": 3,
+  "2026-08-13": 9,
+  "2026-08-18": 7,
+  "2026-08-19": 21,
+  "2026-08-20": 3,
+  "2026-08-22": 2,
+  "2026-08-24": 2,
+  "2026-08-25": 9,
+  "2026-08-26": 5,
+  "2026-08-27": 12,
+  "2026-08-28": 9,
+  "2026-08-29": 2,
+  "2026-08-30": 1,
+  "2026-08-31": 13,
+  "2026-09-02": 8,
+  "2026-09-03": 11,
+  "2026-09-06": 4,
+  "2026-09-07": 11,
+  "2026-09-08": 13,
+  "2026-09-09": 8,
+  "2026-09-10": 6,
+  "2026-09-11": 9,
+  "2026-09-12": 1,
+  "2026-09-13": 14,
+  "2026-09-14": 18,
+  "2026-09-16": 10,
+  "2026-09-17": 5,
+  "2026-09-18": 2,
+  "2026-09-19": 5,
+  "2026-09-21": 25,
+  "2026-09-22": 9,
+  "2026-09-24": 8,
+  "2026-09-25": 9,
+  "2026-09-26": 1,
+  "2026-09-29": 7,
+  "2026-10-03": 11,
+  "2026-10-04": 2,
+  "2026-10-07": 25,
+  "2026-10-08": 11,
+  "2026-10-09": 4,
+  "2026-10-10": 8,
+  "2026-10-11": 9,
+  "2026-10-12": 10,
+  "2026-10-13": 11,
+  "2026-10-14": 2,
+  "2026-10-15": 1,
+  "2026-10-16": 23,
+  "2026-10-17": 1,
+  "2026-10-18": 2,
+  "2026-10-19": 5,
+  "2026-10-21": 4,
+  "2026-10-22": 10,
+  "2026-10-24": 1,
+  "2026-10-25": 3,
+  "2026-10-26": 4,
+  "2026-10-27": 3,
+  "2026-10-28": 3,
+  "2026-10-29": 14,
+  "2026-10-30": 8,
+  "2026-10-31": 14,
+  "2026-11-01": 11,
+  "2026-11-02": 5,
+  "2026-11-04": 17,
+  "2026-11-07": 3,
+  "2026-11-09": 16,
+  "2026-11-12": 5,
+  "2026-11-14": 17,
+  "2026-11-16": 2,
+  "2026-11-17": 18,
+  "2026-11-18": 1,
+  "2026-11-19": 4,
+  "2026-11-20": 2,
+  "2026-11-22": 19,
+  "2026-11-24": 1,
+  "2026-11-25": 18,
+  "2026-11-29": 10,
+  "2026-11-30": 5,
+  "2026-12-01": 21
+ },
+ "hours": [
+  91,
+  74,
+  85,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  88,
+  69,
+  79,
+  86,
+  83,
+  75,
+  85,
+  83,
+  72,
+  81,
+  0,
+  88,
+  77,
+  78,
+  80
+ ],
+ "weekdays": [
+  185,
+  253,
+  228,
+  209,
+  168,
+  129,
+  202
+ ],
+ "peakHour": 0,
+ "nightShare": 0.34,
+ "months": [
+  {
+   "month": 0,
+   "claude": 0,
+   "codex": 0,
+   "agy": 0
+  },
+  {
+   "month": 1,
+   "claude": 0,
+   "codex": 0,
+   "agy": 0
+  },
+  {
+   "month": 2,
+   "claude": 0,
+   "codex": 166,
+   "agy": 0
+  },
+  {
+   "month": 3,
+   "claude": 0,
+   "codex": 106,
+   "agy": 0
+  },
+  {
+   "month": 4,
+   "claude": 0,
+   "codex": 116,
+   "agy": 0
+  },
+  {
+   "month": 5,
+   "claude": 0,
+   "codex": 156,
+   "agy": 0
+  },
+  {
+   "month": 6,
+   "claude": 92,
+   "codex": 24,
+   "agy": 12
+  },
+  {
+   "month": 7,
+   "claude": 90,
+   "codex": 66,
+   "agy": 0
+  },
+  {
+   "month": 8,
+   "claude": 117,
+   "codex": 64,
+   "agy": 0
+  },
+  {
+   "month": 9,
+   "claude": 69,
+   "codex": 79,
+   "agy": 41
+  },
+  {
+   "month": 10,
+   "claude": 99,
+   "codex": 55,
+   "agy": 0
+  },
+  {
+   "month": 11,
+   "claude": 21,
+   "codex": 0,
+   "agy": 0
+  }
+ ],
+ "monthTokens": [
+  {
+   "month": 0,
+   "claude": 0,
+   "codex": 0,
+   "agy": 0
+  },
+  {
+   "month": 1,
+   "claude": 0,
+   "codex": 0,
+   "agy": 0
+  },
+  {
+   "month": 2,
+   "claude": 0,
+   "codex": 208287811,
+   "agy": 0
+  },
+  {
+   "month": 3,
+   "claude": 0,
+   "codex": 133641312,
+   "agy": 0
+  },
+  {
+   "month": 4,
+   "claude": 0,
+   "codex": 146283058,
+   "agy": 0
+  },
+  {
+   "month": 5,
+   "claude": 0,
+   "codex": 196248053,
+   "agy": 0
+  },
+  {
+   "month": 6,
+   "claude": 116183663,
+   "codex": 30701383,
+   "agy": 15049697
+  },
+  {
+   "month": 7,
+   "claude": 113775712,
+   "codex": 83074329,
+   "agy": 0
+  },
+  {
+   "month": 8,
+   "claude": 146885046,
+   "codex": 80064390,
+   "agy": 0
+  },
+  {
+   "month": 9,
+   "claude": 87288244,
+   "codex": 99929990,
+   "agy": 51168971
+  },
+  {
+   "month": 10,
+   "claude": 124009506,
+   "codex": 69228608,
+   "agy": 0
+  },
+  {
+   "month": 11,
+   "claude": 26487467,
+   "codex": 0,
+   "agy": 0
+  }
+ ],
+ "text": {
+  "promptCount": 1375,
+  "avgLength": 142,
+  "totalChars": 195217,
+  "topWords": [
+   {
+    "word": "componente",
+    "count": 167
+   },
+   {
+    "word": "tests",
+    "count": 124
+   },
+   {
+    "word": "error",
+    "count": 98
+   },
+   {
+    "word": "deploy",
+    "count": 82
+   },
+   {
+    "word": "rama",
+    "count": 70
+   },
+   {
+    "word": "api",
+    "count": 61
+   },
+   {
+    "word": "vista",
+    "count": 55
+   },
+   {
+    "word": "commit",
+    "count": 49
+   },
+   {
+    "word": "estilos",
+    "count": 44
+   },
+   {
+    "word": "shader",
+    "count": 41
+   },
+   {
+    "word": "base",
+    "count": 38
+   },
+   {
+    "word": "datos",
+    "count": 34
+   },
+   {
+    "word": "login",
+    "count": 33
+   },
+   {
+    "word": "docker",
+    "count": 30
+   },
+   {
+    "word": "migración",
+    "count": 29
+   },
+   {
+    "word": "botón",
+    "count": 27
+   },
+   {
+    "word": "responsive",
+    "count": 26
+   },
+   {
+    "word": "pago",
+    "count": 25
+   },
+   {
+    "word": "usuario",
+    "count": 23
+   },
+   {
+    "word": "arregla",
+    "count": 22
+   },
+   {
+    "word": "revisa",
+    "count": 22
+   },
+   {
+    "word": "plan",
+    "count": 20
+   },
+   {
+    "word": "bug",
+    "count": 19
+   },
+   {
+    "word": "typescript",
+    "count": 19
+   },
+   {
+    "word": "react",
+    "count": 18
+   },
+   {
+    "word": "cache",
+    "count": 18
+   }
+  ],
+  "topRepeated": [
+   {
+    "text": "continua",
+    "count": 24
+   },
+   {
+    "text": "haz commit",
+    "count": 17
+   },
+   {
+    "text": "sigue",
+    "count": 10
+   },
+   {
+    "text": "ok dale",
+    "count": 5
+   }
+  ],
+  "swears": 3,
+  "questions": 410,
+  "shouting": 2,
+  "laughs": 5,
+  "polite": {
+   "porFavor": 25,
+   "gracias": 37
+  },
+  "longest": {
+   "len": 6400,
+   "agent": "codex",
+   "t": 1780412400000,
+   "text": "(spec larguísima)"
+  },
+  "shortest": {
+   "len": 1,
+   "agent": "claude",
+   "t": 1775055600000,
+   "text": "?"
+  }
+ },
+ "nonsense": [
+  {
+   "text": "asdfjkl ñ",
+   "agent": "claude",
+   "t": 1786546800000,
+   "score": 4.2,
+   "reason": "teclado aplastado + críptico"
+  },
+  {
+   "text": "NOOOOO POR QUÉ",
+   "agent": "codex",
+   "t": 1777820400000,
+   "score": 3,
+   "reason": "letras estiradas + GRITANDO"
+  },
+  {
+   "text": "???",
+   "agent": "agy",
+   "t": 1790953200000,
+   "score": 2.5,
+   "reason": "ni una sola letra"
+  }
+ ],
+ "personality": {
+  "id": "owl",
+  "name": "El Noctámbulo",
+  "emoji": "🦉",
+  "blurb": "Tus mejores ideas llegan cuando el resto duerme. Tus agentes ya conocen tu horario: de noche.",
+  "scores": {
+   "owl": 1.02,
+   "polyglot": 0.9,
+   "conductor": 0.7,
+   "debugger": 0.55,
+   "speedrunner": 0.3,
+   "architect": 0
+  }
+ },
+ "book": {
+  "title": "Cien años de componente",
+  "subtitle": "Una saga de 1375 prompts"
+ },
+ "receipt": [
+  [
+   "Sesiones",
+   147
+  ],
+  [
+   "Prompts",
+   1375
+  ],
+  [
+   "Tokens",
+   2147759025
+  ],
+  [
+   "Horas activas",
+   43.9
+  ],
+  [
+   "Llamadas a herramientas",
+   11300
+  ],
+  [
+   "Comandos en terminal",
+   6471
+  ],
+  [
+   "Líneas añadidas",
+   49822
+  ],
+  [
+   "Líneas borradas",
+   7140
+  ],
+  [
+   "Pull requests",
+   31
+  ],
+  [
+   "Subagentes",
+   21
+  ],
+  [
+   "Turnos interrumpidos",
+   69
+  ],
+  [
+   "Turnos fallidos",
+   18
+  ],
+  [
+   "Búsquedas web",
+   333
+  ]
+ ]
+}

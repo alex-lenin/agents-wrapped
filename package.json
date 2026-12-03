@@ -1,0 +1,31 @@
+{
+  "name": "agents-wrapped",
+  "version": "0.1.0",
+  "description": "Tu año con agentes de código (Claude Code, Codex, Antigravity) al estilo Wrapped. 100% local.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alex-lenin/agents-wrapped.git"
+  },
+  "homepage": "https://github.com/alex-lenin/agents-wrapped#readme",
+  "bugs": {
+    "url": "https://github.com/alex-lenin/agents-wrapped/issues"
+  },
+  "type": "module",
+  "bin": {
+    "agents-wrapped": "bin/cli.js"
+  },
+  "engines": {
+    "node": ">=23.8"
+  },
+  "scripts": {
+    "start": "node bin/cli.js",
+    "json": "node bin/cli.js --json",
+    "sample": "node bin/cli.js --sample"
+  },
+  "files": [
+    "bin",
+    "src",
+    "web"
+  ],
+  "license": "MIT"
+}

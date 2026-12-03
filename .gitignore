@@ -1,0 +1,24 @@
+# Wrapped generados: contienen tus datos y el texto de tus prompts
+wrapped-*/
+agents-wrapped-*.png
+
+# Dependencias y paquetes (npm link / npm pack)
+node_modules/
+*.tgz
+
+# Configuración local de herramientas
+.impeccable/
+.claude/settings.local.json
+*.local.json
+.env
+.env.*
+
+# Editor y sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
