@@ -57,6 +57,7 @@
       b.classList.toggle('done', k < i);
       b.firstChild.style.width = k < i ? '100%' : '0';
     });
+    fitText(el);
     runCounters(el);
     runTypewriter(el);
     el.querySelectorAll('[data-action]').forEach((btn) => btn.addEventListener('click', (e) => {
@@ -77,6 +78,32 @@
     document.documentElement.style.setProperty('--page', color);
     if (themeMeta) themeMeta.setAttribute('content', color);
   }
+
+  // Shrink big numbers so they stay on one line. Measured with the counter's final
+  // value (the count-up starts at "0", which is narrower than the end result).
+  function fitText(el) {
+    el.querySelectorAll('.mega, .giant').forEach((node) => {
+      const counters = [...node.querySelectorAll('[data-count]')];
+      const saved = counters.map((c) => c.textContent);
+      counters.forEach((c) => {
+        const div = Number(c.dataset.div || 1);
+        const v = Number(c.dataset.count) / div;
+        c.textContent = div > 1 ? v.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : fmt(v);
+      });
+      // restore the slide's own size (some slides set one inline) before measuring
+      if (node.dataset.baseSize === undefined) node.dataset.baseSize = node.style.fontSize;
+      node.style.fontSize = node.dataset.baseSize;
+      let size = parseFloat(getComputedStyle(node).fontSize);
+      const avail = node.clientWidth;
+      if (node.scrollWidth > avail) {
+        size = Math.max(20, Math.floor(size * (avail / node.scrollWidth)));
+        node.style.fontSize = `${size}px`;
+        while (node.scrollWidth > avail && size > 20) node.style.fontSize = `${--size}px`;
+      }
+      counters.forEach((c, i) => { c.textContent = saved[i]; });
+    });
+  }
+  addEventListener('resize', () => current && fitText(current));
 
   function runCounters(el) {
     el.querySelectorAll('[data-count]').forEach((node) => {

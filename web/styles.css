@@ -79,8 +79,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .h3 { font-size: 21px; line-height: 1.15; font-weight: 750; letter-spacing: -.015em; }
 .lead { font-size: 18px; line-height: 1.35; font-weight: 550; color: var(--ink-soft); }
 .lead strong, .h3 strong { color: var(--ink); }
-.giant { font-size: clamp(64px, 22vw, 132px); line-height: .85; font-weight: 900; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
-.mega { font-size: clamp(38px, 11.5vw, 64px); line-height: .9; font-weight: 900; letter-spacing: -.05em; font-variant-numeric: tabular-nums; word-break: break-all; }
+.giant { font-size: clamp(64px, 22vw, 132px); line-height: .85; font-weight: 900; letter-spacing: -.06em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* big numbers never wrap: app.js shrinks them to fit the slide width (fitText) */
+.mega { font-size: clamp(38px, 11.5vw, 64px); line-height: .9; font-weight: 900; letter-spacing: -.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .unit { font-size: .38em; letter-spacing: -.02em; font-weight: 800; margin-left: .12em; }
 .muted { color: var(--ink-soft); }
 .spacer { flex: 1; }
