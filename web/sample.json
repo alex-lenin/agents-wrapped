@@ -817,7 +817,9 @@
    "agent": "claude",
    "t": 1775055600000,
    "text": "?"
-  }
+  },
+  "short": 120,
+  "slang": 84
  },
  "nonsense": [
   {
@@ -913,5 +915,18 @@
    "Búsquedas web",
    333
   ]
- ]
+ ],
+ "promptAge": {
+  "age": 8,
+  "factors": {
+   "avgLength": 142,
+   "questions": 410,
+   "questionRate": 0.298,
+   "polite": 62,
+   "politeRate": 0.0451,
+   "short": 120,
+   "shortShare": 0.087,
+   "slang": 84
+  }
+ }
 }

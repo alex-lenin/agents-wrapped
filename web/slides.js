@@ -310,6 +310,41 @@
       });
     }
 
+    // 12b. Listening Age → prompting age ---------------------------------------------------------------
+    if (D.promptAge) {
+      const { age, factors: f } = D.promptAge;
+      const stage =
+        age <= 6 ? 'Edad preescolar: frases cortas, órdenes directas y cero paciencia.'
+          : age <= 9 ? 'Edad de primaria: preguntas sin parar y un “por favor” de vez en cuando.'
+            : age <= 12 ? 'Casi adolescente: ya escribes párrafos, pero sigues diciendo “dale”.'
+              : 'Adolescente: buenas ideas, pocas gracias.';
+      // The three most "childish" signals, strongest first
+      const reasons = [
+        [f.questionRate * 3, `Hiciste <strong>${fmt(f.questions)} preguntas</strong>: estás en la edad del “¿por qué?”`],
+        [f.politeRate < 0.02 ? 1.2 : 0, `Solo <strong>${fmt(f.polite)}</strong> “por favor” o “gracias” en todo el año`],
+        [f.shortShare * 6, `El ${Math.round(f.shortShare * 100)}% de tus prompts tiene menos de 15 caracteres`],
+        [f.slang / Math.max(1, T.prompts) * 8, `Escribiste “dale”, “porfa” o “xd” <strong>${fmt(f.slang)} veces</strong>`],
+        [D.text.topRepeated[0] ? 0.6 : 0, D.text.topRepeated[0] ? `Repetiste “${esc(D.text.topRepeated[0].text)}” ${fmt(D.text.topRepeated[0].count)} veces, como un niño con su canción favorita` : ''],
+        [f.avgLength < 120 ? 0.8 : 0.2, `Tus prompts miden <strong>${fmt(f.avgLength)} caracteres</strong> de media`],
+      ].filter(([w, txt]) => w > 0 && txt).sort((a, b) => b[0] - a[0]).slice(0, 3);
+      add({
+        id: 'age',
+        palette: ['#fde047', '#f472b6', '#60a5fa', '#a78bfa'],
+        ink: '#111',
+        mode: 2,
+        energy: 0.8,
+        duration: 8500,
+        html: `
+          ${r(`<p class="kicker">Tu edad de prompting</p>`, 0)}
+          ${r(`<div class="giant" style="font-size:clamp(120px,48vw,240px)">${count(age)}<span class="unit">años</span></div>`, 120, 'pop')}
+          ${r(`<h2 class="h2">Escribes prompts como alguien de ${age} años</h2>`, 300)}
+          ${r(`<p class="lead">${stage}</p>`, 420)}
+          ${r(`<div class="card" style="--card:rgba(255,255,255,.42)"><ul class="rank" style="gap:12px">${reasons.map(([, txt]) => `<li style="grid-template-columns:22px 1fr;font-size:15px;font-weight:650;line-height:1.3"><span>👶</span><span>${txt}</span></li>`).join('')}</ul></div>`, 560)}
+          ${r(`<p class="footnote">Calculado con la longitud de tus prompts, tus “por favor” y cuántas preguntas haces. No es ciencia.</p>`, 700)}
+        `,
+      });
+    }
+
     // 13. Receipt ---------------------------------------------------------------------------------
     {
       const lines = D.receipt.map(([k, v]) => `<div class="row"><span>${esc(k)}</span><span>${typeof v === 'number' ? (v > 1e6 ? compact(v) : fmt(v)) : esc(v)}</span></div>`).join('');

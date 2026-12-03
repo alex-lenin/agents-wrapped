@@ -1,7 +1,7 @@
 // Aggregate normalized collector output into the wrapped.json consumed by the web app.
 import path from 'node:path';
 import { HOME, inYear, emptyTokens } from './util.js';
-import { textStats, topNonsense, personality, bookTitle, isCommand, cleanPrompt } from './text.js';
+import { textStats, topNonsense, personality, promptAge, bookTitle, isCommand, cleanPrompt } from './text.js';
 
 const TOOL_GROUPS = [
   [/^(Bash|commandExecution|shell|run_command|PowerShell)$/i, 'Terminal'],
@@ -255,6 +255,7 @@ export function buildWrapped(results, { year, redact = false } = {}) {
     text,
     nonsense,
     personality: pers,
+    promptAge: promptAge(text),
     book: bookTitle({
       topWords: text.topWords,
       topProject: projects[0]?.name,

@@ -88,7 +88,7 @@ Abre la segunda en el navegador del teléfono. Debe estar conectado a la misma W
 
 ## Qué muestra
 
-Intro · tu primer prompt del año · horas con agentes · tokens · modelos más usados · proyectos más trabajados · herramientas y comandos · sesión más larga · tu ritmo (hora pico y calendario) · palabras más usadas · premio al prompt sin sentido · tu prompt en repeat · recibo del año · personalidad de dev · tu año como libro · mes a mes · resumen descargable.
+Intro · tu primer prompt del año · horas con agentes · tokens · modelos más usados · proyectos más trabajados · herramientas y comandos · sesión más larga · tu ritmo (hora pico y calendario) · palabras más usadas · premio al prompt sin sentido · tu prompt en repeat · tu edad de prompting · recibo del año · personalidad de dev · tu año como libro · mes a mes · resumen descargable.
 
 ## Privacidad
 
@@ -140,7 +140,7 @@ web/sample.json          datos ficticios para --sample
 
 - **Inspeccionar los datos:** `node bin/cli.js --json`.
 - **Ver una slide concreta, en pausa y sin animaciones:** abre la página generada con `?still#<id>`, por ejemplo `wrapped-2026/index.html?still#tokens`. Útil para capturas.
-- **Ids de las slides:** `intro`, `first`, `time`, `tokens`, `models`, `projects`, `tools`, `longest`, `calendar`, `words`, `nonsense`, `repeat`, `receipt`, `persona`, `book`, `months`, `summary`.
+- **Ids de las slides:** `intro`, `first`, `time`, `tokens`, `models`, `projects`, `tools`, `longest`, `calendar`, `words`, `nonsense`, `repeat`, `age`, `receipt`, `persona`, `book`, `months`, `summary`.
 
 ## Licencia
 

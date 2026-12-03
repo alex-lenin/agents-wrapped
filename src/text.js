@@ -13,6 +13,7 @@ for (const w of ['https', 'http', 'www', 'com', 'users', 'home', 'projects', 'sr
 const SWEARS = /\b(mierda|carajo|joder|puta|puto|hijueputa|hp|marica|verga|wtf|fuck|fucking|shit|damn|coño|pendejo|maldito|maldita)\b/giu;
 const POLITE = { porFavor: /\bpor\s*favor\b|\bplis\b|\bplz\b|\bplease\b/giu, gracias: /\bgracias\b|\bthanks?\b|\bthank you\b|\bthx\b/giu };
 const PASTE = /\[(?:Pasted text|Image)[^\]]*\]/gi;
+const SLANG = /\b(?:dale|porfa|plis|sip|nop|wey|bro|xd+|ok+|oki|vale|tmb|pq|q)\b/giu;
 const LAUGH = /\b(?:j[aeh]j[aeh]+\w*|xd+|lol|lmao|haha+)\b/giu;
 
 export const isCommand = (t) => /^\/[\w:-]+/.test(t.trim());
@@ -33,7 +34,7 @@ export function count(re, text) {
 export function textStats(prompts) {
   const freq = new Map();
   const repeated = new Map();
-  let chars = 0, n = 0, swears = 0, questions = 0, shouting = 0, laughs = 0;
+  let chars = 0, n = 0, swears = 0, questions = 0, shouting = 0, laughs = 0, short = 0, slang = 0;
   const polite = { porFavor: 0, gracias: 0 };
   let longest = null, shortest = null;
 
@@ -51,6 +52,8 @@ export function textStats(prompts) {
     polite.gracias += count(POLITE.gracias, t);
     laughs += count(LAUGH, t);
     if (t.includes('?')) questions++;
+    if (t.length <= 15) short++;
+    slang += count(SLANG, t);
     const letters = t.replace(/[^\p{L}]/gu, '');
     if (letters.length >= 6 && letters === letters.toUpperCase() && letters !== letters.toLowerCase()) shouting++;
     if (t.length <= 1500) for (const w of words(t)) freq.set(w, (freq.get(w) || 0) + 1);
@@ -70,7 +73,7 @@ export function textStats(prompts) {
     totalChars: chars,
     topWords,
     topRepeated,
-    swears, questions, shouting, laughs, polite,
+    swears, questions, shouting, laughs, polite, short, slang,
     longest: longest && { ...longest, text: longest.text.slice(0, 400) },
     shortest,
   };
@@ -134,6 +137,35 @@ export function topNonsense(prompts, k = 3) {
     })
     .slice(0, k)
     .map((p) => ({ text: cleanPrompt(p.text), agent: p.agent, t: p.t, score: +p.score.toFixed(2), reason: p.reason }));
+}
+
+/**
+ * "Prompting age" (Spotify's Listening Age, for agents). Deliberately skews young:
+ * long prompts and manners add years; short prompts, questions, slang and laughs take them away.
+ */
+export function promptAge(t) {
+  const n = Math.max(1, t.promptCount);
+  const questionRate = t.questions / n;
+  const politeRate = (t.polite.porFavor + t.polite.gracias) / n;
+  const shortShare = t.short / n;
+  const slangRate = t.slang / n;
+  let age = 6;
+  age += Math.min(6, t.avgLength / 60);    // writing paragraphs = growing up
+  age += Math.min(4, politeRate * 25);     // manners
+  age -= Math.min(2.5, questionRate * 3);  // the "why?" phase
+  age -= Math.min(2.5, shortShare * 6);    // one-word orders
+  age -= Math.min(2, slangRate * 8);       // "dale", "xd", "porfa"
+  age -= Math.min(1, (t.laughs + t.shouting) / n * 10);
+  return {
+    age: Math.max(4, Math.min(17, Math.round(age))),
+    factors: {
+      avgLength: t.avgLength,
+      questions: t.questions, questionRate: +questionRate.toFixed(3),
+      polite: t.polite.porFavor + t.polite.gracias, politeRate: +politeRate.toFixed(4),
+      short: t.short, shortShare: +shortShare.toFixed(3),
+      slang: t.slang,
+    },
+  };
 }
 
 export const PERSONALITIES = {
