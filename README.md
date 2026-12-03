@@ -4,6 +4,13 @@ Tu año con agentes de código, al estilo *Wrapped*. Lee el historial que **Clau
 
 **Todo es local.** No hay cuentas, APIs ni servidores externos, y ningún dato sale de tu máquina.
 
+<p align="center">
+  <img src="docs/models.jpg" alt="Slide de modelos más usados" width="300">
+  &nbsp;&nbsp;
+  <img src="docs/summary.jpg" alt="Slide final con el resumen del año" width="300">
+</p>
+<p align="center"><sub>Capturas generadas con los datos de ejemplo (<code>--sample</code>).</sub></p>
+
 ## Requisitos
 
 - **Node.js 23.8 o superior.** Compruébalo con `node -v`. Si tienes una versión anterior, instala la actual desde [nodejs.org](https://nodejs.org) o con `brew install node`.
