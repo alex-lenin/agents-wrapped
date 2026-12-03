@@ -45,11 +45,12 @@
     index = i;
     elapsed = 0;
 
+    // Dark base everywhere: headlines take the slide's accent colour, body text a softer white.
     story.style.setProperty('--ink', s.ink);
-    story.style.setProperty('--ink-soft', s.ink === '#fff' ? 'rgba(255,255,255,.74)' : 'rgba(0,0,0,.66)');
-    story.style.setProperty('--card', s.ink === '#fff' ? 'rgba(0,0,0,.26)' : 'rgba(255,255,255,.32)');
-    story.style.textShadow = s.ink === '#fff' ? '0 1px 18px rgba(0,0,0,.18)' : 'none';
-    window.Bg.setScene(s);
+    story.style.setProperty('--ink-soft', 'rgba(255,255,255,.74)');
+    story.style.setProperty('--card', 'rgba(16,16,18,.55)');
+    story.style.textShadow = 'none';
+    window.Bg.setScene(s, { instant: STILL });
     paintChrome(s.palette);
 
     bars.forEach((b, k) => {

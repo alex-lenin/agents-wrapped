@@ -36,13 +36,16 @@
     const dot = (id) => `<i class="dot" style="background:${agentColor(id)}"></i>`;
     const T = D.totals;
     const slides = [];
-    const add = (s) => slides.push({ mode: 0, energy: 0.5, ink: '#fff', duration: 7000, ...s });
+    const add = (s) => slides.push({ mode: 0, energy: 0.5, cover: 0.4, ink: '#fff', duration: 7000, ...s });
 
     // 1. Intro ------------------------------------------------------------
     add({
       id: 'intro',
-      palette: ['#0d0221', '#4c1d95', '#db2777', '#f59e0b'],
+      palette: ['#18181b', '#5b3fd6', '#7fbf2a', '#c8f56a'],
+      ink: '#c4f36b',
+      mode: 0,
       energy: 0.7,
+      cover: 0.55,
       duration: 5500,
       html: `
         ${r(`<p class="kicker">Tu año con agentes</p>`, 0)}
@@ -58,8 +61,11 @@
       const meets = [...D.agents].filter((a) => a.firstSeen).sort((a, b) => a.firstSeen - b.firstSeen);
       add({
         id: 'first',
-        palette: ['#031c1a', '#0f766e', '#2dd4bf', '#d9f99d'],
+        palette: ['#18181b', '#0e6e6a', '#2fd3b0', '#e5ff9e'],
+        ink: '#6ef0cf',
         mode: 1,
+        energy: 0.5,
+        cover: 0.4,
         duration: 9000,
         html: `
           ${r(`<p class="kicker">Tu primer prompt del año</p>`, 0)}
@@ -75,8 +81,11 @@
     const h = hours(T.activeMs);
     add({
       id: 'time',
-      palette: ['#1e0b3a', '#6d28d9', '#0891b2', '#f0abfc'],
+      palette: ['#18181b', '#3b2fb8', '#7c6cf2', '#c9f2ff'],
+      ink: '#a99cff',
       mode: 2,
+      energy: 0.6,
+      cover: 0.45,
       html: `
         ${r(`<p class="kicker">Tiempo con tus agentes</p>`, 0)}
         ${r(`<div class="giant">${count(h)}<span class="unit">horas</span></div>`, 120, 'pop')}
@@ -98,8 +107,11 @@
       const quijotes = T.tokens.total / 530000; // ~ Don Quijote en tokens
       add({
         id: 'tokens',
-        palette: ['#170303', '#991b1b', '#ea580c', '#facc15'],
-        energy: 1,
+        palette: ['#18181b', '#b8321f', '#ff8a3d', '#ffe08a'],
+        ink: '#ffb37a',
+        mode: 0,
+        energy: 1.0,
+        cover: 0.5,
         duration: 8000,
         html: `
           ${r(`<p class="kicker">Tokens procesados</p>`, 0)}
@@ -124,8 +136,11 @@
       const share = (m) => (m.tokens ? m.tokens / maxT : m.sessions / maxS) * 100;
       add({
         id: 'models',
-        palette: ['#0a0f2c', '#1d4ed8', '#9333ea', '#f472b6'],
+        palette: ['#18181b', '#1d6fd1', '#e0569b', '#ffd1e6'],
+        ink: '#7ee0f5',
         mode: 1,
+        energy: 0.5,
+        cover: 0.35,
         duration: 9000,
         html: `
           ${r(`<p class="kicker">Tus modelos más usados</p>`, 0)}
@@ -153,7 +168,11 @@
       const p0 = D.projects[0];
       add({
         id: 'projects',
-        palette: ['#052e16', '#166534', '#65a30d', '#fde047'],
+        palette: ['#18181b', '#3c7d1a', '#f0706a', '#a5ecf5'],
+        ink: '#d4f26a',
+        mode: 3,
+        energy: 0.5,
+        cover: 0.35,
         html: `
           ${r(`<p class="kicker">Tus proyectos más trabajados</p>`, 0)}
           ${r(`<h2 class="h2">${esc(p0.name)}</h2>`, 120)}
@@ -173,8 +192,11 @@
       const maxC = t0.count;
       add({
         id: 'tools',
-        palette: ['#1c1917', '#c2410c', '#d97706', '#fef3c7'],
+        palette: ['#18181b', '#c2414b', '#2bb5c9', '#b8f0f5'],
+        ink: '#ff9e8a',
         mode: 3,
+        energy: 0.5,
+        cover: 0.35,
         html: `
           ${r(`<p class="kicker">La herramienta más usada</p>`, 0)}
           ${r(`<h2 class="h1">${esc(t0.name)}</h2>`, 120, 'pop')}
@@ -193,8 +215,11 @@
       const L = D.longestSession;
       add({
         id: 'longest',
-        palette: ['#020617', '#1e3a8a', '#0284c7', '#a5f3fc'],
+        palette: ['#18181b', '#0e6e6a', '#2fd3b0', '#e5ff9e'],
+        ink: '#6ef0cf',
         mode: 2,
+        energy: 0.6,
+        cover: 0.45,
         html: `
           ${r(`<p class="kicker">Tu sesión más larga</p>`, 0)}
           ${r(`<div class="giant">${count(hours(L.activeMs) * 10, 'data-div="10"')}<span class="unit">h</span></div>`, 120, 'pop')}
@@ -227,9 +252,11 @@
       const owl = D.nightShare > 0.25;
       add({
         id: 'calendar',
-        palette: ['#0f0a1e', '#4c1d95', '#be185d', '#fb7185'],
+        palette: ['#18181b', '#5b3fd6', '#7fbf2a', '#c8f56a'],
+        ink: '#c4f36b',
         mode: 3,
         energy: 0.4,
+        cover: 0.3,
         duration: 8000,
         html: `
           ${r(`<p class="kicker">Tu ritmo</p>`, 0)}
@@ -248,15 +275,17 @@
     if (D.text.topWords.length) {
       const W = D.text.topWords.slice(0, 26);
       const max = W[0].count, min = W[W.length - 1].count;
-      const inks = ['#111', '#3b0764', '#831843', '#1e3a8a', '#7c2d12'];
+      const inks = ['#d4f26a', '#ffffff', '#ff9e8a', '#7ee0f5', '#c9b8ff'];
       // interleave big and small words for a nicer cloud
       const order = W.map((w, i) => ({ ...w, i })).sort((a, b) => ((a.i % 2) - (b.i % 2)) || a.i - b.i);
       const polite = D.text.polite;
       add({
         id: 'words',
-        palette: ['#fde68a', '#fca5a5', '#f9a8d4', '#c4b5fd'],
-        ink: '#111',
-        energy: 0.35,
+        palette: ['#18181b', '#3c7d1a', '#f0706a', '#a5ecf5'],
+        ink: '#d4f26a',
+        mode: 0,
+        energy: 0.4,
+        cover: 0.35,
         duration: 8000,
         html: `
           ${r(`<p class="kicker">Tus palabras más usadas</p>`, 0)}
@@ -267,8 +296,8 @@
             return `<span class="r pop" style="--d:${380 + j * 40};font-size:${15 + k * 40}px;color:${inks[w.i % inks.length]};opacity:${0.55 + k * 0.45}">${esc(w.word)}</span>`;
           }).join('')}</div>`, 360, 'fade')}
           ${r(`<div class="stats">
-            <div class="card stat" style="--card:rgba(255,255,255,.4)"><b>${fmt(D.text.questions)}</b><span>preguntas hechas</span></div>
-            <div class="card stat" style="--card:rgba(255,255,255,.4)"><b>${fmt(polite.porFavor + polite.gracias)}</b><span>“por favor” y “gracias”</span></div>
+            <div class="card stat"><b>${fmt(D.text.questions)}</b><span>preguntas hechas</span></div>
+            <div class="card stat"><b>${fmt(polite.porFavor + polite.gracias)}</b><span>“por favor” y “gracias”</span></div>
           </div>`, 900)}
         `,
       });
@@ -279,9 +308,11 @@
       const n0 = D.nonsense[0];
       add({
         id: 'nonsense',
-        palette: ['#0a0a0a', '#4d7c0f', '#ca8a04', '#e11d48'],
+        palette: ['#18181b', '#5b3fd6', '#7fbf2a', '#c8f56a'],
+        ink: '#c4f36b',
         mode: 1,
-        energy: 1,
+        energy: 1.0,
+        cover: 0.45,
         duration: 8000,
         html: `
           ${r(`<p class="kicker">Premio al prompt sin sentido</p>`, 0)}
@@ -298,9 +329,11 @@
       const R = D.text.topRepeated;
       add({
         id: 'repeat',
-        palette: ['#0c0a09', '#9f1239', '#e11d48', '#fecdd3'],
+        palette: ['#18181b', '#1d6fd1', '#e0569b', '#ffd1e6'],
+        ink: '#7ee0f5',
         mode: 2,
         energy: 0.8,
+        cover: 0.5,
         html: `
           ${r(`<p class="kicker">Tu prompt en repeat</p>`, 0)}
           ${r(`<h2 class="h1">“${esc(R[0].text)}”</h2>`, 120, 'pop')}
@@ -329,17 +362,18 @@
       ].filter(([w, txt]) => w > 0 && txt).sort((a, b) => b[0] - a[0]).slice(0, 3);
       add({
         id: 'age',
-        palette: ['#fde047', '#f472b6', '#60a5fa', '#a78bfa'],
-        ink: '#111',
+        palette: ['#18181b', '#5b3fd6', '#7fbf2a', '#c8f56a'],
+        ink: '#c4f36b',
         mode: 2,
         energy: 0.8,
+        cover: 0.5,
         duration: 8500,
         html: `
           ${r(`<p class="kicker">Tu edad de prompting</p>`, 0)}
           ${r(`<div class="giant" style="font-size:clamp(120px,48vw,240px)">${count(age)}<span class="unit">años</span></div>`, 120, 'pop')}
           ${r(`<h2 class="h2">Escribes prompts como alguien de ${age} años</h2>`, 300)}
           ${r(`<p class="lead">${stage}</p>`, 420)}
-          ${r(`<div class="card" style="--card:rgba(255,255,255,.42)"><ul class="rank" style="gap:12px">${reasons.map(([, txt]) => `<li style="grid-template-columns:22px 1fr;font-size:15px;font-weight:650;line-height:1.3"><span>👶</span><span>${txt}</span></li>`).join('')}</ul></div>`, 560)}
+          ${r(`<div class="card"><ul class="rank" style="gap:12px">${reasons.map(([, txt]) => `<li style="grid-template-columns:22px 1fr;font-size:15px;font-weight:650;line-height:1.3"><span>👶</span><span>${txt}</span></li>`).join('')}</ul></div>`, 560)}
           ${r(`<p class="footnote">Calculado con la longitud de tus prompts, tus “por favor” y cuántas preguntas haces. No es ciencia.</p>`, 700)}
         `,
       });
@@ -350,9 +384,11 @@
       const lines = D.receipt.map(([k, v]) => `<div class="row"><span>${esc(k)}</span><span>${typeof v === 'number' ? (v > 1e6 ? compact(v) : fmt(v)) : esc(v)}</span></div>`).join('');
       add({
         id: 'receipt',
-        palette: ['#18181b', '#3f3f46', '#71717a', '#d4d4d8'],
+        palette: ['#18181b', '#3b2fb8', '#7c6cf2', '#c9f2ff'],
+        ink: '#a99cff',
         mode: 3,
         energy: 0.3,
+        cover: 0.3,
         duration: 9000,
         html: `
           ${r(`<p class="kicker">Tu recibo del año</p>`, 0)}
@@ -377,9 +413,11 @@
       const maxS = Math.max(0.01, ...Object.values(P.scores));
       add({
         id: 'persona',
-        palette: ['#042f2e', '#6b21a8', '#e11d48', '#f59e0b'],
+        palette: ['#18181b', '#c2414b', '#2bb5c9', '#b8f0f5'],
+        ink: '#ff9e8a',
         mode: 2,
         energy: 0.9,
+        cover: 0.45,
         duration: 8500,
         html: `
           ${r(`<p class="kicker">Tu personalidad de dev</p>`, 0)}
@@ -394,8 +432,11 @@
     // 15. Your year as a book --------------------------------------------------------------------
     add({
       id: 'book',
-      palette: ['#2a0a12', '#881337', '#d97706', '#fef3c7'],
+      palette: ['#18181b', '#b8321f', '#ff8a3d', '#ffe08a'],
+      ink: '#ffb37a',
+      mode: 0,
       energy: 0.4,
+      cover: 0.4,
       html: `
         ${r(`<p class="kicker">Si tu año fuera un libro</p>`, 0)}
         <div class="book-wrap"><div class="book" style="--book:linear-gradient(160deg,#111 0%,#3b0764 55%,#be123c 100%)">
@@ -418,9 +459,11 @@
       const story = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} y ${parts[parts.length - 1]}` : parts[0] || 'Así se repartió tu año';
       add({
         id: 'months',
-        palette: ['#020617', '#075985', '#059669', '#fde047'],
+        palette: ['#18181b', '#0e6e6a', '#2fd3b0', '#e5ff9e'],
+        ink: '#6ef0cf',
         mode: 1,
         energy: 0.5,
+        cover: 0.35,
         duration: 8000,
         html: `
           ${r(`<p class="kicker">Tu año, mes a mes</p>`, 0)}
@@ -436,8 +479,11 @@
     // 17. Summary / share ---------------------------------------------------------------------------
     add({
       id: 'summary',
-      palette: ['#0d0221', '#5b21b6', '#be185d', '#ea580c'],
+      palette: ['#18181b', '#c2414b', '#2bb5c9', '#b8f0f5'],
+      ink: '#ff9e8a',
+      mode: 0,
       energy: 0.6,
+      cover: 0.45,
       duration: 15000,
       html: `
         ${r(`<p class="kicker">Agents Wrapped ${D.year}</p>`, 0)}
